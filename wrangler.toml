@@ -1,0 +1,17 @@
+# Pages project config (source of truth for Function bindings).
+# Downloaded from Cloudflare, then updated with the FEEDBACK KV binding.
+name = "the-daily-loot"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-08-07"
+
+# Production + local (`wrangler pages dev`) use the production namespace.
+# `preview_id` is used by local/remote preview tooling when present.
+[[kv_namespaces]]
+binding = "FEEDBACK"
+id = "b2048d172ca4411c87287b1424731954"
+preview_id = "145b44a018a745c18659d02d2332d0c0"
+
+# Preview deployments (PR builds) use the dedicated preview namespace.
+[[env.preview.kv_namespaces]]
+binding = "FEEDBACK"
+id = "145b44a018a745c18659d02d2332d0c0"
