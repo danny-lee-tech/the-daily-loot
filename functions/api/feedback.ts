@@ -87,32 +87,23 @@ async function writeCounts(
 }
 
 /**
- * Builds a JSON response with standard cache headers for count reads.
+ * Builds a JSON response that must not be cached by browsers or the edge.
+ *
+ * Feedback counts change on every vote, so even short `max-age` values can
+ * leave a refreshed page showing a stale zero after a successful POST.
  *
  * @param body - Response payload.
  * @param status - HTTP status code.
- * @param cacheSeconds - Optional `Cache-Control` max-age for GET responses.
  * @returns JSON {@link Response}.
  */
-function jsonResponse(
-  body: unknown,
-  status = 200,
-  cacheSeconds?: number,
-): Response {
-  const headers = new Headers({
-    "Content-Type": "application/json; charset=utf-8",
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
   });
-
-  if (typeof cacheSeconds === "number") {
-    headers.set(
-      "Cache-Control",
-      `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}`,
-    );
-  } else {
-    headers.set("Cache-Control", "no-store");
-  }
-
-  return new Response(JSON.stringify(body), { status, headers });
 }
 
 /**
@@ -169,7 +160,7 @@ export const onRequestGet: PagesFunction<FeedbackEnv> = async (context) => {
   }
 
   const counts = await readCounts(context.env, slug);
-  return jsonResponse(counts, 200, 60);
+  return jsonResponse(counts);
 };
 
 /**

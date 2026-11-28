@@ -80,6 +80,7 @@ export default function PostFeedback({ slug }: PostFeedbackProps) {
       try {
         const response = await fetch(
           `/api/feedback?slug=${encodeURIComponent(slug)}`,
+          { cache: "no-store" },
         );
         if (!response.ok) {
           throw new Error(`Failed to load feedback (${response.status})`);
@@ -126,6 +127,7 @@ export default function PostFeedback({ slug }: PostFeedbackProps) {
     try {
       const response = await fetch("/api/feedback", {
         method: "POST",
+        cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug,
