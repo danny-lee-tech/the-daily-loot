@@ -2,7 +2,6 @@
 import { getCollection, getEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
-import PostComments from "../../components/PostComments.astro";
 export const prerender = true;
 import { Image } from "astro:assets";
 export async function getStaticPaths() {
@@ -36,7 +35,6 @@ var options = { year: 'numeric', month: 'long', day: 'numeric' };
       Last Updated: {new Date(post.data.date).toLocaleDateString("en-us", options)}
     </p>
     <Content />
-    <PostComments />
   </article>
   <div class="flex justify-center mt-8">
     <a href="/posts" class="btn btn-primary">Back to all posts</a>
