@@ -1,68 +1,192 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
 @plugin "daisyui" {
-  themes: corporate --default, business --prefersdark, retro;
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "loot";
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(97.5% 0.012 160);
+  --color-base-200: oklch(94% 0.018 160);
+  --color-base-300: oklch(88% 0.025 160);
+  --color-base-content: oklch(22% 0.035 160);
+  --color-primary: oklch(42% 0.11 160);
+  --color-primary-content: oklch(98% 0.01 160);
+  --color-secondary: oklch(78% 0.1 90);
+  --color-secondary-content: oklch(28% 0.05 90);
+  --color-accent: oklch(55% 0.13 160);
+  --color-accent-content: oklch(98% 0.01 160);
+  --color-neutral: oklch(28% 0.03 160);
+  --color-neutral-content: oklch(97% 0.01 160);
+  --color-info: oklch(55% 0.1 220);
+  --color-info-content: oklch(98% 0.01 220);
+  --color-success: oklch(55% 0.14 150);
+  --color-success-content: oklch(98% 0.01 150);
+  --color-warning: oklch(80% 0.12 90);
+  --color-warning-content: oklch(28% 0.05 90);
+  --color-error: oklch(55% 0.18 25);
+  --color-error-content: oklch(98% 0.01 25);
+  --radius-selector: 0.35rem;
+  --radius-field: 0.35rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-loot-ink: #132820;
+  --color-loot-mint: #e8f2ec;
+  --color-loot-forest: #1f5c45;
+  --color-loot-gold: #b8922a;
+  --color-loot-fog: #f3f7f4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-loot-fog);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, oklch(90% 0.04 160 / 0.7), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, oklch(92% 0.05 90 / 0.45), transparent);
+    background-attachment: fixed;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  @keyframes loot-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes loot-zoom {
+    from {
+      transform: scale(1.1);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes loot-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-loot-rise {
+    animation: loot-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-loot-rise-delay-1 {
+    animation: loot-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  .animate-loot-rise-delay-2 {
+    animation: loot-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+
+  .animate-loot-rise-delay-3 {
+    animation: loot-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+  }
+
+  .animate-loot-zoom {
+    animation: loot-zoom 10s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-loot-fade {
+    animation: loot-fade 1s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-loot-rise,
+    .animate-loot-rise-delay-1,
+    .animate-loot-rise-delay-2,
+    .animate-loot-rise-delay-3,
+    .animate-loot-zoom,
+    .animate-loot-fade {
+      animation: none;
+    }
+  }
 }
 
 /* Pagefind UI Overrides */
-  .pagefind-ui {
-    --pagefind-ui-scale: 0.75;
-    --pagefind-ui-background: var(--color-base-100);
-    --pagefind-ui-primary: var(--color-primary);
-    --pagefind-ui-text: var(--color-base-content);
-    --pagefind-ui-border: var(--color-primary-content);
-    --pagefind-ui-border-width: var(--border);
-    --pagefind-ui-border-radius: var(--radius-box);
-    --pagefind-ui-font: inherit;
+.pagefind-ui {
+  --pagefind-ui-scale: 0.75;
+  --pagefind-ui-background: var(--color-base-100);
+  --pagefind-ui-primary: var(--color-primary);
+  --pagefind-ui-text: var(--color-base-content);
+  --pagefind-ui-border: var(--color-base-300);
+  --pagefind-ui-border-width: var(--border);
+  --pagefind-ui-border-radius: var(--radius-box);
+  --pagefind-ui-font: inherit;
 
-    width: 50%;
-  }
+  width: 50%;
+}
 
-  .pagefind-ui.yellow {
-    --pagefind-ui-background: var(--color-warning);
-  }
+.pagefind-ui.yellow {
+  --pagefind-ui-background: var(--color-warning);
+}
 
-  .pagefind-ui.red {
-    --pagefind-ui-background: var(--color-error);
-    width: 100%;
-  }
+.pagefind-ui.red {
+  --pagefind-ui-background: var(--color-error);
+  width: 100%;
+}
 
-  .pagefind-ui .pagefind-ui__drawer:not(.pagefind-ui__hidden) {
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin-top: 0.5rem;           /* leave a small gap so the input's bottom border remains visible */
-    z-index: 9999;
-    padding: 0 2em 1em;
-    overflow-y: auto;
-    box-shadow:
-      0 10px 10px -5px rgba(0, 0, 0, 0.2),
-      0 2px 2px 0 rgba(0, 0, 0, 0.1);
-    border-bottom-right-radius: var(--pagefind-ui-border-radius);
-    border-bottom-left-radius: var(--pagefind-ui-border-radius);
-    background-color: var(--pagefind-ui-background);
-  }
+.pagefind-ui .pagefind-ui__drawer:not(.pagefind-ui__hidden) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  z-index: 9999;
+  padding: 0 2em 1em;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px -12px rgba(19, 40, 32, 0.25);
+  border-bottom-right-radius: var(--pagefind-ui-border-radius);
+  border-bottom-left-radius: var(--pagefind-ui-border-radius);
+  background-color: var(--pagefind-ui-background);
+}
 
-  .pagefind-ui .pagefind-ui__result-link {
-    color: var(--pagefind-ui-primary);
-  }
+.pagefind-ui .pagefind-ui__result-link {
+  color: var(--pagefind-ui-primary);
+}
 
-  .pagefind-ui .pagefind-ui__result-excerpt {
-    color: var(--pagefind-ui-text);
-  }
+.pagefind-ui .pagefind-ui__result-excerpt {
+  color: var(--pagefind-ui-text);
+}
 
-  /* Match Pagefind search box with current DaisyUI input style (input-bordered removed since v5) */
-  .pagefind-ui .pagefind-ui__search-input {
-    @apply input w-full border-base-300;
-  }
+.pagefind-ui .pagefind-ui__search-input {
+  @apply input w-full border-base-300;
+}
 
-  /* Ensure Pagefind UI takes full width when displayed inside the mobile search modal */
 .modal .pagefind-ui {
-  width: 100% !important;          /* Override the default 50 % */
+  width: 100% !important;
 }
 
 .modal .pagefind-ui__drawer:not(.pagefind-ui__hidden) {
-  width: 100% !important;          /* Search results span the modal width */
+  width: 100% !important;
   left: 0 !important;
   right: 0 !important;
   margin-left: 0 !important;

@@ -17,10 +17,15 @@ export interface Props {
   /** Standard front‑matter fields coming from Markdown/MDX pages */
   title?: string;
   description?: string;
+  /**
+   * When true, main content spans the full viewport width without the
+   * default container padding—used for full-bleed landing compositions.
+   */
+  wide?: boolean;
 }
 
 // Destructure front‑matter fields as well as the existing `seo` object
-const { seo = {}, title, description } = Astro.props;
+const { seo = {}, title, description, wide = false } = Astro.props;
 
 /** Merge explicit `seo` overrides with any front‑matter fields.
  *  Values defined in `seo` win over front‑matter, preserving backward compatibility.
@@ -33,7 +38,7 @@ const seoConfig = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="retro">
+<html lang="en" data-theme="loot">
   <head>
     <meta charset="utf-8" />
     <SEO
@@ -63,6 +68,12 @@ const seoConfig = {
       title={SITE_TITLE}
       href={new URL('rss.xml', Astro.site)}
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <meta name="generator" content={Astro.generator} />
     <GoogleAnalytics id="G-898FLM8LRD" />
   </head>
@@ -73,8 +84,13 @@ const seoConfig = {
     <Navbar />
 
     <!-- Main page content -->
-    <main class="container mx-auto px-4 py-8 lg:flex lg:flex-row">
-      <div class="lg:flex-grow">
+    <main
+      class:list={[
+        "flex-1 w-full lg:flex lg:flex-row",
+        !wide && "container mx-auto px-4 py-8",
+      ]}
+    >
+      <div class="lg:flex-grow min-w-0">
         <slot />
       </div>
       <slot name="table-of-contents" />

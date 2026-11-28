@@ -3,43 +3,84 @@ import Landing from '../components/Landing.astro';
 import Layout from '../layouts/Layout.astro';
 import { Image } from "astro:assets";
 import { getCollection } from 'astro:content';
+
 const posts = await getCollection('posts');
 const filteredPosts = posts.filter(post => !post.data.draft);
 
-var options = { year: 'numeric', month: 'long', day: 'numeric' };
+const options: Intl.DateTimeFormatOptions = {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+};
+
+/**
+ * Homepage: full-bleed brand hero plus a single latest-posts section.
+ */
 ---
 
-<Layout>
+<Layout wide>
 	<Landing />
 
-    <!-- Featured Latest Posts Section -->
-    <section class="container mx-auto px-4 py-8">
-		<h2 class="text-2xl font-semibold mb-6">Latest Posts</h2>
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-		  {filteredPosts
-			.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-			.slice(0, 3)
-			.map(v => (
-			  <a href={`/posts/${v.slug}/`} class="card card-border bg-base-200 shadow-xl hover:shadow-2xl transition-shadow duration-300 ease-in-out">
-				<figure class="p-2">
-				  <Image 
-					src={v.data.cover}
-					alt={v.data.title}
-					width={560}
-					height={315}
-					class="w-full h-auto object-cover"
-				  />
-				</figure>
-				<div class="card-body">
-				  <h2 class="card-title xl:m-auto">{v.data.title}</h2>
-				  <p class="text-sm text-black/70 font-bold xl:m-auto">{new Date(v.data.date).toLocaleDateString("en-us", options)}</p>
-				  <p class="badge badge-primary xl:m-auto">{v.data.category}</p>
-				</div>
-			  </a>
-			))}
+	<section
+		id="latest-posts"
+		class="mx-auto w-full max-w-6xl px-6 py-12 sm:px-8 lg:px-10 lg:py-16"
+		aria-labelledby="latest-posts-heading"
+	>
+		<div class="mb-10 max-w-2xl">
+			<h2
+				id="latest-posts-heading"
+				class="font-display text-3xl font-bold tracking-tight text-[var(--color-loot-ink)] sm:text-4xl"
+			>
+				Latest posts
+			</h2>
+			<p class="mt-3 text-base text-[var(--color-loot-ink)]/65 sm:text-lg">
+				Fresh strategies for stretching every dollar a little further.
+			</p>
 		</div>
-		<div class="flex justify-center mt-8">
-		  <a href="/posts" class="btn btn-primary">See all posts</a>
+
+		<ul class="divide-y divide-[var(--color-loot-ink)]/10">
+			{filteredPosts
+				.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+				.slice(0, 3)
+				.map((post, index) => (
+					<li>
+						<a
+							href={`/posts/${post.slug}/`}
+							class="group grid gap-5 py-8 transition duration-300 sm:grid-cols-[13rem_1fr] sm:items-center sm:gap-8"
+							style={`animation: loot-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.08 * index}s both;`}
+						>
+							<div class="overflow-hidden bg-[var(--color-loot-mint)]">
+								<Image
+									src={post.data.cover}
+									alt=""
+									width={560}
+									height={315}
+									class="aspect-[16/10] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+								/>
+							</div>
+							<div>
+								<p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-loot-forest)]">
+									{post.data.category}
+								</p>
+								<h3 class="font-display mt-2 text-2xl font-bold leading-tight text-[var(--color-loot-ink)] transition-colors group-hover:text-[var(--color-loot-forest)] sm:text-3xl">
+									{post.data.title}
+								</h3>
+								<p class="mt-2 text-sm font-medium text-[var(--color-loot-ink)]/55">
+									{new Date(post.data.date).toLocaleDateString("en-us", options)}
+								</p>
+							</div>
+						</a>
+					</li>
+				))}
+		</ul>
+
+		<div class="mt-10">
+			<a
+				href="/posts"
+				class="btn border border-[var(--color-loot-forest)] bg-transparent px-6 font-semibold text-[var(--color-loot-forest)] hover:bg-[var(--color-loot-forest)] hover:text-white"
+			>
+				See all posts
+			</a>
 		</div>
-	  </section>
+	</section>
 </Layout>
