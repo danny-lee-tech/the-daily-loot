@@ -27,3 +27,6 @@ pnpm-debug.log*
 .obsidian/
 
 .vscode/
+
+# Local agent notes (post-creation guidance, etc.) — do not commit
+AGENTS.md
