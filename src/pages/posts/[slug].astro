@@ -24,8 +24,8 @@ var options = { year: 'numeric', month: 'long', day: 'numeric' };
     <Image
       src={post.data.cover}
       alt={post.data.title}
-      width={900}
-      height={500}
+      width={post.data.coverWidth}
+      height={Math.round((post.data.coverWidth * 500) / 900)}
       class="mx-auto my-8 rounded-lg shadow-md"
     />
     <div class="text-center">
