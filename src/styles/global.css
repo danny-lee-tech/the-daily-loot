@@ -51,6 +51,13 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    /* Keep in-page anchors (TOC, etc.) clear of the sticky navbar. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Belt-and-suspenders for markdown headings targeted by hash links. */
+  .prose :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 5.5rem;
   }
 
   body {
