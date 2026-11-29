@@ -8,11 +8,31 @@ import logo from "../assets/icon.png";
 import { SEO } from "astro-seo";
 import { GoogleAnalytics } from 'astro-google-analytics';
 
+/**
+ * Optional social preview image for Open Graph / Twitter cards.
+ */
+export interface SeoImage {
+  /** Absolute URL to the preview image. */
+  url: string;
+  /** Accessible description of the image. */
+  alt?: string;
+  /** Intrinsic width in pixels. */
+  width?: number;
+  /** Intrinsic height in pixels. */
+  height?: number;
+  /** MIME type, e.g. `image/jpeg`. */
+  type?: string;
+}
+
 export interface Props {
   /** Optional granular SEO overrides coming from .astro pages or components */
   seo?: {
     title?: string;
     description?: string;
+    /** Open Graph type. Defaults to `website`. */
+    type?: string;
+    /** Social share / link-preview image. */
+    image?: SeoImage;
   };
   /** Standard front‑matter fields coming from Markdown/MDX pages */
   title?: string;
@@ -35,6 +55,12 @@ const seoConfig = {
   title: seo.title ?? title,
   description: seo.description ?? description,
 };
+
+const pageTitle = seoConfig.title;
+const pageDescription = seoConfig.description ?? SITE_DESCRIPTION;
+const socialTitle = pageTitle ? `${pageTitle} – ${SITE_TITLE}` : SITE_TITLE;
+const ogType = seoConfig.type ?? "website";
+const ogImage = seoConfig.image;
 ---
 
 <!doctype html>
@@ -42,12 +68,43 @@ const seoConfig = {
   <head>
     <meta charset="utf-8" />
     <SEO
-      {...seoConfig}
-      title={seoConfig.title}
-      description={seoConfig.description ??
-        SITE_DESCRIPTION}
-      titleTemplate=`%s – ${SITE_TITLE}``
+      title={pageTitle}
+      description={pageDescription}
+      titleTemplate={`%s – ${SITE_TITLE}`}
       titleDefault={SITE_TITLE}
+      openGraph={
+        ogImage
+          ? {
+              basic: {
+                title: socialTitle,
+                type: ogType,
+                image: ogImage.url,
+                url: Astro.url.href,
+              },
+              optional: {
+                description: pageDescription,
+                siteName: SITE_TITLE,
+              },
+              image: {
+                alt: ogImage.alt ?? pageTitle ?? SITE_TITLE,
+                width: ogImage.width,
+                height: ogImage.height,
+                type: ogImage.type,
+              },
+            }
+          : undefined
+      }
+      twitter={
+        ogImage
+          ? {
+              card: "summary_large_image",
+              title: socialTitle,
+              description: pageDescription,
+              image: ogImage.url,
+              imageAlt: ogImage.alt ?? pageTitle ?? SITE_TITLE,
+            }
+          : undefined
+      }
     />
     <script
       type="application/ld+json"
