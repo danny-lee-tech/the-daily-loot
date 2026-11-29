@@ -25,7 +25,9 @@ var options = { year: 'numeric', month: 'long', day: 'numeric' };
       src={post.data.cover}
       alt={post.data.title}
       width={post.data.coverWidth}
-      height={Math.round((post.data.coverWidth * 500) / 900)}
+      height={Math.round(
+        (post.data.coverWidth * post.data.cover.height) / post.data.cover.width,
+      )}
       class="mx-auto my-8 rounded-lg shadow-md"
     />
     <div class="text-center">
