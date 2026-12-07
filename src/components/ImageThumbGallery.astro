@@ -1,0 +1,56 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import ImageThumbGalleryClient from "./ImageThumbGallery";
+
+/**
+ * One source image for the Astro-resolved thumbnail gallery.
+ */
+export interface GalleryImageInput {
+  /** Local image import (`ImageMetadata`). */
+  src: ImageMetadata;
+  /** Accessible description for the main image. */
+  alt: string;
+}
+
+interface Props {
+  /** Images to show; first item is the default selection. */
+  images: GalleryImageInput[];
+  /**
+   * Max edge used when optimizing main images (default 1200).
+   * Wider sources keep landscape slides sharp when height is fixed.
+   */
+  width?: number;
+  /**
+   * Fixed CSS height in pixels for every main image (default 360).
+   * Width follows each slide's natural aspect ratio.
+   */
+  frameHeight?: number;
+  /** Accessible name for the gallery region. */
+  label?: string;
+}
+
+const { images, width = 1200, frameHeight = 360, label } = Astro.props;
+
+const resolved = await Promise.all(
+  images.map(async ({ src, alt }) => {
+    const main = await getImage({ src, width });
+    const thumb = await getImage({ src, width: 144 });
+
+    return {
+      alt,
+      src: main.src,
+      thumbSrc: thumb.src,
+      width: Number(main.attributes.width),
+      height: Number(main.attributes.height),
+    };
+  }),
+);
+---
+
+<ImageThumbGalleryClient
+  client:load
+  images={resolved}
+  label={label}
+  frameHeight={frameHeight}
+/>

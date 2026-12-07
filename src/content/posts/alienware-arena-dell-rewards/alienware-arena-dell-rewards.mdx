@@ -15,6 +15,7 @@ tags:
   - freebies
 ---
 import { Image } from 'astro:assets';
+import ImageThumbGallery from '../../../components/ImageThumbGallery.astro';
 import fridayDrpCombo from './friday-drp-combo.jpg';
 import marketplace from './marketplace.jpg';
 import dailyQuests from './daily-quests.jpg';
@@ -23,6 +24,8 @@ import twitch from './twitch.jpg';
 import twitchDailyCap from './twitch-daily-cap.jpg';
 import battlePassBanner from './battle-pass-banner.jpg';
 import battleStore from './battle-store.jpg';
+import seasonOfPeaceRules from './season-of-peace-rules.jpg';
+import battlePassBoard from './battle-pass-board.jpg';
 import dellAccount from './dell-account.jpg';
 import earbuds from './earbuds.jpg';
 
@@ -124,11 +127,18 @@ These Dell Rewards Marketplace claims are limited to **once per 3-month redempti
 
 ## Hard Mode - Battle Pass Tokens → More Dell Rewards
 
-<Image src={battlePassBanner} alt="Alienware Arena Battle Pass banner featuring Dell Reward Points" width={600} densities={[1, 2]} quality={90}/>
+<ImageThumbGallery
+  label="Hard Mode Battle Pass screenshots"
+  images={[
+    { src: battlePassBanner, alt: "Alienware Arena Battle Pass banner featuring Dell Reward Points" },
+    { src: seasonOfPeaceRules, alt: "Alienware Arena Season 1 Season of Peace Battle Pass rules with Devolver Digital" },
+    { src: battlePassBoard, alt: "Alienware Arena Battle Pass board showing claimed tiles and 20 Battle Tokens reward" },
+  ]}
+/>
 
 Hard Mode still depends on Normal Mode. You need ARP to progress the Battle Pass. Arena's [Season Zero / Battle Pass announcement](https://www.alienwarearena.com/ucf/show/2175850/boards/awa-information/News/season-zero-has-begun-introducing-the-alienware-arena-battle-pass) covers the system; seasons after launch generally run about **three months**.
 
-The Battle Pass is a board of tiles. Unlocking tiles can give avatars, backgrounds, **bonus ARP**, or **Battle Pass tokens**. Tokens are the seasonal currency you spend in the [Battle Pass Store](https://na.alienwarearena.com/battle-store). This isn't that much harder than normal mode. It's just that you have to be pretty consistent and earn enough ARP to unlock the tokens AND you have to make sure to redeem the tokens at the end of a season before they reset. **WARNING: If you forget, then you lose a good portion of the farming value.**
+The Battle Pass is a board of tiles. Unlocking tiles can give avatars, backgrounds, **bonus ARP**, or **Battle Pass tokens**. Tokens are the seasonal currency you spend in the [Battle Pass Store](https://na.alienwarearena.com/battle-store). This isn't that much harder than normal mode. It's just that you have to be pretty consistent and earn enough ARP to unlock the tokens AND you have to make sure to start the battle pass (or else your ARP gains won't count) and redeem the tokens at the end of a season before they reset. **WARNING: If you forget, then you lose a good portion of the farming value.**
 
 ```
 Hard Mode Stats
