@@ -1,0 +1,32 @@
+---
+description: How to start the Astro dev server so the browser can reach it
+alwaysApply: true
+---
+
+# Local Astro Dev Server
+
+Default Cursor sandbox networking isolates listeners. `astro` can print "ready" on `127.0.0.1:4321` while the host browser still gets connection refused.
+
+## Required startup
+
+1. Kill any leftover `astro dev` / sandboxed listeners first.
+2. Start with Shell `required_permissions: ["all"]` (not the default sandbox).
+3. Use the project script (binds a stable host/port):
+
+```bash
+nohup npm run dev > /tmp/astro-dev.log 2>&1 &
+```
+
+4. Verify **also** with `required_permissions: ["all"]`:
+
+```bash
+curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:4321/
+ss -ltn | rg 4321
+```
+
+Expect HTTP `200` and a host listen on `127.0.0.1:4321` (or `0.0.0.0:4321`).
+
+## Do not
+
+- Start `astro` / `npm run dev` under the default sandbox and assume the IDE browser can open it
+- Treat "astro ready" logs alone as proof the port is reachable from the host
