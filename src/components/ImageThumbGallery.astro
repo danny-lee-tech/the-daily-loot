@@ -1,5 +1,5 @@
 ---
-import { getImage } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import ImageThumbGalleryClient from "./ImageThumbGallery";
 
@@ -17,12 +17,16 @@ interface Props {
   /** Images to show; first item is the default selection. */
   images: GalleryImageInput[];
   /**
-   * Max edge used when optimizing main images (default 1200).
+   * Max edge used when optimizing gallery main images (default 1200).
    * Wider sources keep landscape slides sharp when height is fixed.
    */
   width?: number;
   /**
-   * Fixed CSS height in pixels for every main image (default 360).
+   * Display width for the narrow-viewport fallback (first image only; default 600).
+   */
+  stackWidth?: number;
+  /**
+   * Fixed CSS height in pixels for every gallery main image (default 360).
    * Width follows each slide's natural aspect ratio.
    */
   frameHeight?: number;
@@ -30,7 +34,19 @@ interface Props {
   label?: string;
 }
 
-const { images, width = 1200, frameHeight = 360, label } = Astro.props;
+const {
+  images,
+  width = 1200,
+  stackWidth = 600,
+  frameHeight = 360,
+  label,
+} = Astro.props;
+
+/**
+ * Viewport width where the fixed-height gallery can show without
+ * squeezing landscape slides. Matches Tailwind `xl`.
+ */
+const galleryMinWidth = "(min-width: 1280px)";
 
 const resolved = await Promise.all(
   images.map(async ({ src, alt }) => {
@@ -48,9 +64,26 @@ const resolved = await Promise.all(
 );
 ---
 
-<ImageThumbGalleryClient
-  client:load
-  images={resolved}
-  label={label}
-  frameHeight={frameHeight}
-/>
+{/* Narrow: first image only — no fixed-height gallery */}
+{
+  images[0] ? (
+    <div class="not-prose my-4 xl:hidden">
+      <Image
+        src={images[0].src}
+        alt={images[0].alt}
+        width={stackWidth}
+        class="rounded-lg shadow-sm"
+      />
+    </div>
+  ) : null
+}
+
+{/* Wide: interactive thumbnail gallery (hydrate only when the media query matches) */}
+<div class="not-prose my-4 hidden xl:block">
+  <ImageThumbGalleryClient
+    client:media={galleryMinWidth}
+    images={resolved}
+    label={label}
+    frameHeight={frameHeight}
+  />
+</div>
